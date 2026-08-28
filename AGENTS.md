@@ -113,7 +113,11 @@ No framework or dependency added without a reason recorded in `DESIGN.md`.
 - Prefer projection over redaction: build the object with the fields you want rather than
   taking everything and blanking some. Never spread a full record into a narrower shape.
 - Every claim in user-facing copy must be literally true. "Snapshots aren't downloadable by
-  reviewers" is true; "reviewers can't keep a copy" is not — Ctrl+S exists.
+  reviewers" is true. "Reviewers can't keep a copy" is not, because Ctrl+S exists.
+- Never use "all" or "any" to make a claim land better. "Click through it" is true. "Test all the
+  interactions" is not.
+- **No em dashes anywhere.** Not in docs, not in the README, not in commit messages, not in code
+  comments. Use a comma, a colon, or a full stop.
 
 ## Working agreements
 
