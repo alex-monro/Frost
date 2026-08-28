@@ -117,6 +117,17 @@ No framework or dependency added without a reason recorded in `DESIGN.md`.
 
 ## Working agreements
 
-- Ask before adding a dependency.
-- Ask before scaffolding anything outside the prototype above.
+**I write the implementation. You assist heavily — you don't build it for me.**
+
+That means: explain, sketch the shape, name the tradeoff, show a signature, point at the failure
+mode, review what I've written. Then stop. The code is where the learning happens, so handing me a
+finished file removes the point of doing this.
+
+- Docs and data are a different category. `DESIGN.md`, `AGENTS.md`, fixtures, sample data — write
+  those when asked. Implementation code is mine.
+- A short "ok" or "go" authorizes **the thing just discussed**, nothing after it. When a reply
+  could mean two different scopes, ask which in one line before acting.
+- Never install a dependency, start a server, or run a build unless that was explicitly the request.
+- Never touch anything outside this folder.
+- Write no comments in this repo's code. I write those.
 - Record design decisions in `DESIGN.md` with the reasoning, not just the conclusion.

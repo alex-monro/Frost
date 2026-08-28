@@ -64,6 +64,17 @@ Interactive states, one link, nothing running. Every word of that is true the da
 menus open, modals appear, hover fires against the reviewer's real mouse, the page reflows at their
 window width. No deploy, no tunnel, no repo access, and it survives the branch being deleted.
 
+**The word to never use is "all."** *"Test all the interactions"* is false and always will be. Links
+and forms are inert, anything hitting an API does nothing, and only captured states are clickable —
+that is the direct price of decision 01, and no amount of polish removes it.
+
+So the copy says *"click through it — open the menu, trigger the modal, hover things"*, which is
+true, and states the limit plainly rather than letting a reviewer discover it by clicking a dead
+link and assuming the page is broken. The README carries the same limit under its own heading.
+
+This is the same rule as the download claim in decision 07: describe what it does, never what it
+prevents, and never reach for a word like *all* or *any* to make a sentence land better.
+
 **Eventually — "...and the feedback stays attached to the version they saw."**
 
 This is the sharpest argument in the whole document and it is the one that beats BugHerd and Pastel:
@@ -655,37 +666,3 @@ container-level probably works. Changes what capture stores, so it can't stay un
 **C is the one that gates everything.** V1 rests entirely on whether interactive capture feels good
 rather than tedious — which is exactly what the weekend prototype exists to answer. A and B are
 settled; D can wait until the NER tier is wired up.
-
----
-
-## What this covers on the resume
-
-Chosen deliberately against what Apollo already demonstrates.
-
-| Gap | Where Frost closes it |
-| --- | --- |
-| Database | Snapshots, versions, comments, ownership |
-| Auth | Magic links, sessions, device flow, anonymous migration |
-| Deployment | Real hosted infrastructure, not localhost |
-| Testing | Golden-file capture tests, Playwright E2E |
-| CLI | Published package, argument parsing, config, auth |
-| Browser internals | DOM serialization, computed styles, asset inlining |
-
-Apollo covers TypeScript, Next.js, API routes, LLM tool-use and validation. Frost covers almost
-everything it doesn't.
-
-The differentiator is that it's a **tool**, not another CRUD app. New-grad portfolios are
-overwhelmingly todo apps and e-commerce clones demonstrating the same three things. DOM serialization
-and navigation interception survive follow-up questions in a way those don't — and the origin story
-is real, which reads very differently from a project picked off a list.
-
-**What would sink it:** scope. An ambitious repo with six commits and no deploy reads worse than a
-small finished thing.
-
-**On timelines:** the prototype above is a weekend. A convincing technical demo — capture, states,
-viewports, offline file — fits in a few weekends *only* with the "Never in V1" list held to strictly.
-A polished product with hosting, accounts, and comments is considerably longer, and pretending
-otherwise is how side projects die at 70%.
-
-Half the value is also in the writeup — explaining what's hard about serializing a live page and
-which tradeoffs you took shows you understood the problem, not just that it works.
