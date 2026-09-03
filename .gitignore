@@ -4,3 +4,4 @@ out/
 .env
 DESIGN.local.md
 *.local.md
+out/

@@ -87,6 +87,9 @@ These are not preferences. Breaking one is a bug.
   looks; restyling links changes what they are reviewing. Intercept on interaction only.
 - **Transitions use stamped ids, never selectors.** Stamp `data-frost-id` on `event.target` during
   capture; walk up from `event.target` at replay.
+- **Capture refuses anything that isn't a local address.** localhost, 127.0.0.1, private ranges,
+  `.local`, `.test`. Resolve the hostname first and check the resolved IP, not the string. Without
+  this, Frost is a phishing page host. See `DESIGN.md` decision 16.
 
 ## Stack
 
@@ -121,17 +124,7 @@ No framework or dependency added without a reason recorded in `DESIGN.md`.
 
 ## Working agreements
 
-**I write the implementation. You assist heavily — you don't build it for me.**
-
-That means: explain, sketch the shape, name the tradeoff, show a signature, point at the failure
-mode, review what I've written. Then stop. The code is where the learning happens, so handing me a
-finished file removes the point of doing this.
-
-- Docs and data are a different category. `DESIGN.md`, `AGENTS.md`, fixtures, sample data — write
-  those when asked. Implementation code is mine.
-- A short "ok" or "go" authorizes **the thing just discussed**, nothing after it. When a reply
-  could mean two different scopes, ask which in one line before acting.
-- Never install a dependency, start a server, or run a build unless that was explicitly the request.
-- Never touch anything outside this folder.
-- Write no comments in this repo's code. I write those.
 - Record design decisions in `DESIGN.md` with the reasoning, not just the conclusion.
+- When a decision changes, revise it in place with a dated note saying what it used to be. Someone
+  reading later should be able to see what changed and why.
+- Ask before adding a dependency, and record the reason in `DESIGN.md`.

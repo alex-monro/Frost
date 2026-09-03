@@ -1,0 +1,16 @@
+{
+  "name": "frost",
+  "version": "0.0.0",
+  "description": "Share a working copy of your web page with a link. No deploy needed.",
+  "type": "module",
+  "scripts": {
+    "serve": "node test/server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "^1.62.1"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

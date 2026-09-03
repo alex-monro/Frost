@@ -537,6 +537,60 @@ the field to `type="text"`, so a pass that copies properties to attributes will 
 password. The rule is *any field that is or ever was a credential field* — track it at capture time,
 not by reading `type` at serialization time.
 
+### 16 — Capture only accepts addresses on your own network
+
+Playwright can navigate anywhere, so nothing technically stops someone capturing a bank's login page
+and hosting it at `frost.sh/s/abc123`. A real-looking page, on a real domain, behind a link they
+control. That is the standard abuse of any tool that rehosts other people's pages, and it would be
+Frost's problem, not the capturer's, because the hosting is ours.
+
+Secondary version of the same thing: capturing a competitor's live site puts a copy of their site on
+our server.
+
+So capture refuses anything that isn't local:
+
+```
+localhost, 127.0.0.1, ::1
+192.168.*, 10.*, 172.16-31.*     private network ranges
+*.local, *.test
+```
+
+**Resolve the hostname first, then check the resolved address.** A domain can point anywhere, so
+checking the string in the URL proves nothing. `dev.mycompany.com` resolving to a public IP has to
+fail, and the check has to happen on what the request will actually reach.
+
+**What it costs:** a team whose staging site lives on a real domain can't use Frost, and that is a
+genuine use case being turned away. Accepted deliberately.
+
+**What it buys:** the abuse becomes structurally impossible rather than policed. You cannot capture
+a bank because you cannot reach one. That is a sentence that can be said out loud and verified by
+anyone reading the source, where *"we moderate abuse"* is a promise that would have to be kept.
+
+It also happens to be exactly the product's stated purpose. A developer previewing something that
+isn't deployed. Anything outside that is scope creep with a liability attached.
+
+---
+
+### 17 — Chromium only. Other engines are a later feature, not a flag.
+
+Playwright ships three engines and you choose by which one you import: `chromium` (Blink, the engine
+in Chrome and Edge), `firefox` (Gecko), and `webkit` (Safari's). Capture happens inside whichever one
+launches, so a snapshot is that engine's rendering of the page, not a neutral one.
+
+V1 uses Chromium only. It is what most people browse in, so a snapshot taken in it already matches
+what most reviewers would see.
+
+**What it costs:** a layout bug that only shows up in Safari cannot be captured and shared, which is
+one of the more useful things a reviewer might want to send. Anyone debugging a WebKit-specific
+problem is not served by V1.
+
+**What it buys:** one browser download instead of three. Playwright fetches each engine separately,
+and Frost is distributed via npx, so every engine added is weight every user pulls whether they use
+it or not. The local install right now holds Chromium and nothing else.
+
+Deferred, not rejected. `frost --engine webkit` is worth building once there is a reason to, and it
+is a real feature with an install cost attached rather than a flag that comes for free.
+
 ---
 
 ## Security posture
